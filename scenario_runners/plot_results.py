@@ -113,6 +113,18 @@ SCENARIO_COLORS = {
 
 SGEN_TYPE_COLORS = {"pv": "#f4a261", "wind": "#457b9d", "other": "#8d99ae"}
 
+# ── Path setup ─────────────────────────────────────────────────────────────
+# violation_detector.py lives in the project root; this file lives in
+# scenario_runners/. When plot_results.py is the entry point (direct CLI run,
+# or the Scenario Comparison page launching it as a subprocess), sys.path[0]
+# is scenario_runners/ and the root is absent. Mirrors the block at the top
+# of run_benchmark_script.py.
+import sys as _sys
+_root_pr = Path(__file__).resolve().parent.parent
+if str(_root_pr) not in _sys.path:
+    _sys.path.insert(0, str(_root_pr))
+# ───────────────────────────────────────────────────────────────────────────
+
 # Read through the module at call time, not copied: the dashboard
 # (publisher.build_topology) already resolves these late, and hardcoding
 # them here made the static figures disagree with it on any run that
